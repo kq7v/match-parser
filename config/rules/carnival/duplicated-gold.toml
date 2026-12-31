@@ -1,0 +1,6 @@
+title = "carnival duped gold"
+message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
+modes = ["DarkCarnival"]
+
+[conditions]
+min_unexplained_gold = 5000

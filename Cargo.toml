@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+core = { path = "crates/core" }
+parser = { path = "crates/parser" }
+collector = { path = "crates/collector" }
+rules = { path = "crates/rules" }
+storage = { path = "crates/storage" }
+notify = { path = "crates/notify" }
+
+anyhow = "1"
+async-trait = "0.1"
+discord-user-rs = "0.7"
+dotenvy = "0.15"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "json"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+teloxide-core = { version = "0.13", default-features = false, features = ["rustls"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tokio-util = "0.7"
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+strip = true

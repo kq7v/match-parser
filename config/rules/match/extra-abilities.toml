@@ -1,0 +1,10 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38552
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38579
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/11589
+
+title = "extra skill points"
+message = "{hero}: {extra_abilities} extra points at level {level}"
+modes = ["AllPick", "DarkCarnival"]
+
+[conditions]
+min_extra_abilities = 6

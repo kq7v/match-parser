@@ -1,0 +1,21 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21317
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21451
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21469
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/31405
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21485
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21484
+# Replay: https://www.dotabuff.com/matches/7919860379
+# Replay: https://www.dotabuff.com/matches/7919854910
+
+title = "midas exploit"
+message = "{hero}: {gpm} GPM in {minutes} min"
+
+[conditions]
+max_minutes = 40
+min_gpm = 1600
+any_item = [
+    "Hand of Midas",
+]
+except_heroes = [
+    "Alchemist",
+]

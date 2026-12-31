@@ -1,0 +1,13 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19671
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19676
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/25437
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38786
+# Replay: https://www.dotabuff.com/matches/7822640679
+# Replay: https://www.dotabuff.com/matches/7822899403
+
+title = "infinite xp"
+message = "{hero}: {xpm} XPM with {gpm} GPM"
+
+[conditions]
+min_xpm = 1700
+max_gpm = 650

@@ -1,0 +1,27 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38119
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38112
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38150
+# Replay: https://www.dotabuff.com/matches/9135747348
+# Replay: https://www.dotabuff.com/matches/9133992851
+#
+# Items and times are from patch 7.42. Update them after a new patch.
+
+title = "neutral item too early"
+message = "{hero}: tier 4 item in a {minutes} min game"
+
+[conditions]
+max_minutes = 48
+any_item = [
+    "Book of the Dead",
+    "Conjurer's Catalyst",
+    "Dezun Bloodrite",
+    "Divine Regalia",
+    "Fallen Sky",
+    "Flicker",
+    "Giant's Ring",
+    "Helm of the Hivemind",
+    "Mind Breaker",
+    "Minotaur Horn",
+    "Riftshadow Prism",
+    "Witchbane",
+]

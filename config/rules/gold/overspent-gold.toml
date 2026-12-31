@@ -1,0 +1,13 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38635
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38647
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/21317
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/31405
+# Replay: https://www.dotabuff.com/matches/9164698405
+# Replay: https://www.dotabuff.com/matches/9164387511
+
+title = "duped gold"
+message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
+
+[conditions]
+max_minutes = 59
+min_overspent_gold = 8000

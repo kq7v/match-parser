@@ -1,0 +1,23 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38119
+#
+# Items and times are from patch 7.42. Update them after a new patch.
+
+title = "neutral item too early"
+message = "{hero}: tier 3 item in a {minutes} min game"
+
+[conditions]
+max_minutes = 28
+any_item = [
+    "Balmhook",
+    "Ceremonial Robe",
+    "Dandelion Amulet",
+    "Enchanter's Bauble",
+    "Harmonizer",
+    "Idol of Scree'auk",
+    "Prophet's Pendulum",
+    "Rattlecage",
+    "Revenant's Brooch",
+    "Serrated Shiv",
+    "Stormcrafter",
+    "Vile Phial",
+]

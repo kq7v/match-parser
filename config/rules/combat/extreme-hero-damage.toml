@@ -1,0 +1,12 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38592
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38587
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/24523
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/31116
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/30269
+# Replay: https://www.dotabuff.com/matches/8636691568
+
+title = "impossible hero damage"
+message = "{hero}: {hero_damage} hero damage in {minutes} min"
+
+[conditions]
+min_hero_damage_per_minute = 7000

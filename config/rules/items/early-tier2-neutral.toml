@@ -1,0 +1,23 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38119
+#
+# Items and times are from patch 7.42. Update them after a new patch.
+
+title = "neutral item too early"
+message = "{hero}: tier 2 item in a {minutes} min game"
+
+[conditions]
+max_minutes = 13
+any_item = [
+    "Brick",
+    "Crippling Crossbow",
+    "Defiant Shell",
+    "Gunpowder Gauntlet",
+    "Imp Claw",
+    "Jidi Pollen Bag",
+    "Mana Draught",
+    "Metamorphic Mandible",
+    "Partisan's Brand",
+    "Psychic Headband",
+    "Safety Bubble",
+    "Spellslinger",
+]

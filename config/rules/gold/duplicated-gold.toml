@@ -1,0 +1,15 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38553
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38615
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38599
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/31590
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19669
+# Replay: https://www.dotabuff.com/matches/9163585205
+# Replay: https://www.dotabuff.com/matches/9152049480
+#
+# Rapiers are excluded: picking up an enemy rapier raises net worth legitimately.
+
+title = "duped gold"
+message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
+
+[conditions]
+min_unexplained_gold = 12000

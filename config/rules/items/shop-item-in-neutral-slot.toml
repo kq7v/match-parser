@@ -1,0 +1,43 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19703
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/9052
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19669
+# Replay: https://www.dotabuff.com/matches/7824700081
+# Replay: https://www.dotabuff.com/matches/7823171987
+
+title = "shop item in neutral slot"
+message = "{hero}: {items}"
+modes = ["AllPick", "DarkCarnival"]
+
+[conditions]
+neutral_slot = [
+    "Divine Rapier",
+    "Heart of Tarrasque",
+    "Manta Style",
+    "Radiance",
+    "Eye of Skadi",
+    "Butterfly",
+    "Satanic",
+    "Daedalus",
+    "Abyssal Blade",
+    "Monkey King Bar",
+    "Bloodthorn",
+    "Scythe of Vyse",
+    "Black King Bar",
+    "Assault Cuirass",
+    "Mjollnir",
+    "Octarine Core",
+    "Refresher Orb",
+    "Desolator",
+    "Battle Fury",
+    "Blink Dagger",
+    "Swift Blink",
+    "Arcane Blink",
+    "Overwhelming Blink",
+    "Boots of Travel",
+    "Boots of Travel 2",
+    "Power Treads",
+    "Hand of Midas",
+    "Moon Shard",
+    "Aghanim's Scepter",
+    "Aegis of the Immortal",
+]

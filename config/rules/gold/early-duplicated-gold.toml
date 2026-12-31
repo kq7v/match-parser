@@ -1,0 +1,15 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38568
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38439
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19675
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38642
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38515
+# Replay: https://www.dotabuff.com/matches/9164656728
+# Replay: https://www.dotabuff.com/matches/9152662668
+
+title = "duped gold"
+message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
+
+[conditions]
+max_minutes = 24
+min_unexplained_gold = 5000
+max_unexplained_gold = 11999

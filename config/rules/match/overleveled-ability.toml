@@ -1,0 +1,14 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38617
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38579
+# Replay: https://www.dotabuff.com/matches/9163506509
+# Replay: https://www.dotabuff.com/matches/9162543080
+
+title = "extra skill points"
+message = "{hero}: {same_ability_points} points in one ability at level {level}"
+modes = ["AllPick", "DarkCarnival"]
+
+[conditions]
+min_same_ability_points = 6
+except_heroes = [
+    "Invoker",
+]

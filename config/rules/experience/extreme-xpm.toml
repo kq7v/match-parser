@@ -1,0 +1,9 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19676
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/25437
+# Replay: https://www.dotabuff.com/matches/7822899403
+
+title = "infinite xp"
+message = "{hero}: {xpm} XPM, level {level} in {minutes} min"
+
+[conditions]
+min_xpm = 2700

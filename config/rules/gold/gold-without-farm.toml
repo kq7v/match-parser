@@ -1,0 +1,12 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38570
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/33509
+# Replay: https://www.dotabuff.com/matches/9162351220
+# Replay: https://www.dotabuff.com/matches/8879196849
+
+title = "duped gold"
+message = "{hero}: {gpm} GPM with {last_hits} last hits"
+
+[conditions]
+min_gpm = 900
+max_last_hits = 50
+max_kills = 20

@@ -1,0 +1,13 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/25112
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38617
+
+title = "duped unique item"
+message = "{hero}: {items}"
+
+[conditions]
+copies = 2
+any_item = [
+    "Aegis of the Immortal",
+    "Gris-Gris",
+    "Eldwurm's Edda",
+]

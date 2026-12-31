@@ -1,0 +1,13 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/7222
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/7275
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38580
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/7262
+# Replay: https://www.dotabuff.com/matches/7048037936
+# Replay: https://www.dotabuff.com/matches/7048835194
+
+title = "same hero picked twice"
+message = "{hero}: x{same_heroes} in one match"
+modes = ["AllPick", "DarkCarnival"]
+
+[conditions]
+min_same_heroes = 2
