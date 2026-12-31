@@ -5,7 +5,6 @@
 
 title = "extra skill points"
 message = "{hero}: {same_ability_points} points in one ability at level {level}"
-modes = ["AllPick", "DarkCarnival"]
 
 [conditions]
 min_same_ability_points = 6

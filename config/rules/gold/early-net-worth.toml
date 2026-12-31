@@ -10,5 +10,6 @@ title = "duped gold"
 message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
 
 [conditions]
+max_leavers = 1
 max_minutes = 19
 min_net_worth = 40000

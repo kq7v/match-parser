@@ -7,6 +7,7 @@ title = "duped gold"
 message = "{hero}: {gpm} GPM with {last_hits} last hits"
 
 [conditions]
+max_leavers = 1
 min_gpm = 900
 max_last_hits = 50
 max_kills = 20

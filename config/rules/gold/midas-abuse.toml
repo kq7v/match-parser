@@ -11,6 +11,7 @@ title = "midas exploit"
 message = "{hero}: {gpm} GPM in {minutes} min"
 
 [conditions]
+max_leavers = 1
 max_minutes = 40
 min_gpm = 1600
 any_item = [

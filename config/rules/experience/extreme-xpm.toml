@@ -6,4 +6,5 @@ title = "infinite xp"
 message = "{hero}: {xpm} XPM, level {level} in {minutes} min"
 
 [conditions]
+max_leavers = 1
 min_xpm = 2700

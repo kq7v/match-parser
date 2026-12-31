@@ -8,4 +8,5 @@ title = "duped gold"
 message = "{hero}: {gpm} GPM in {minutes} min"
 
 [conditions]
+max_leavers = 1
 min_gpm = 2500

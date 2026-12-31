@@ -1,8 +1,10 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19671
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/26994
+
 title = "infinite xp"
 message = "{hero}: level {level} in {minutes} min"
 
 [conditions]
+max_leavers = 1
 max_minutes = 24
 min_level = 30
