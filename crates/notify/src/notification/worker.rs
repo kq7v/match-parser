@@ -9,7 +9,7 @@ use tracing::{error, info, warn};
 
 use super::{Integration, Messages, Notification, NotifyError, Session};
 
-const SEND_INTERVAL: Duration = Duration::from_secs(30);
+const SEND_INTERVAL: Duration = Duration::from_secs(3);
 const RETRY_DELAY: Duration = Duration::from_secs(30);
 const MAX_SINGLE_ALERTS: usize = 20;
 const MAX_DIGEST_ALERTS: u32 = 1000;

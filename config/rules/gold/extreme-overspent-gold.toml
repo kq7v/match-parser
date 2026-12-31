@@ -13,3 +13,4 @@ message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
 [conditions]
 max_minutes = 59
 min_overspent_gold = 30000
+min_unexplained_gold = 3000

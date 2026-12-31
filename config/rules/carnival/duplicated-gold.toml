@@ -1,6 +1,13 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38228
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38525
+# Replay: https://www.dotabuff.com/matches/9183554721
+#
+# Net worth alone is not enough: teammates can give items to each other.
+
 title = "carnival duped gold"
-message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
+message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
 modes = ["DarkCarnival"]
 
 [conditions]
 min_unexplained_gold = 5000
+min_overspent_gold = 60000

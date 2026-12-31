@@ -1,9 +1,7 @@
-mod cooldown;
 mod integration;
 mod messages;
 mod worker;
 
-pub use cooldown::Cooldown;
 pub use integration::{Integration, NotifyError, Session};
 pub use messages::Messages;
 pub use worker::Worker;

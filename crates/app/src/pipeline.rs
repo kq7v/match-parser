@@ -28,7 +28,6 @@ pub struct Pipeline {
 impl Pipeline {
     pub async fn run(mut self) -> Result<()> {
         let mut stats = Stats::new();
-        let mut cooldown = self.messages.cooldown();
         let mut last_report = Instant::now();
         let mut seq_num = self.start_seq_num().await?;
 
@@ -41,7 +40,6 @@ impl Pipeline {
             }
 
             let alerts = self.find_alerts(&batch, &mut stats);
-            let alerts = cooldown.filter(&alerts);
 
             if let Some(last) = batch.last_seq_num {
                 seq_num = last + 1;

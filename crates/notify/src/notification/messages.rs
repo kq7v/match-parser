@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use domain::{Alert, GameMode, Lobby, MatchInfo};
 use serde::Deserialize;
 
-use super::{Cooldown, Notification, Section};
+use super::{Notification, Section};
 
 const MAX_SECTIONS: usize = 10;
 const MAX_LINKS: usize = 3;
@@ -11,7 +11,6 @@ const MAX_LINKS: usize = 3;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Messages {
-    cooldown_minutes: u64,
     match_title: String,
     match_url: String,
     digest_title: String,
@@ -22,10 +21,6 @@ pub struct Messages {
 }
 
 impl Messages {
-    pub fn cooldown(&self) -> Cooldown {
-        Cooldown::new(self.cooldown_minutes)
-    }
-
     pub fn for_alert(&self, alert: &Alert) -> Notification {
         let mut lines_by_problem: BTreeMap<&str, Vec<String>> = BTreeMap::new();
 

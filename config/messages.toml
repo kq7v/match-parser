@@ -1,5 +1,3 @@
-cooldown_minutes = 45
-
 match_title = "{lobby}, {duration}, {score}"
 match_url = "https://www.dotabuff.com/matches/{id}"
 digest_title = "{count} suspicious matches"
