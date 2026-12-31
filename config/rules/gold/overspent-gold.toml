@@ -4,6 +4,8 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/31405
 # Replay: https://www.dotabuff.com/matches/9164698405
 # Replay: https://www.dotabuff.com/matches/9164387511
+#
+# Buying an item and selling it back in 10 seconds raises spent gold, but not net worth.
 
 title = "duped gold"
 message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
@@ -11,3 +13,7 @@ message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
 [conditions]
 max_minutes = 59
 min_overspent_gold = 8000
+min_unexplained_gold = 3000
+except_items = [
+    "Divine Rapier",
+]

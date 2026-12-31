@@ -13,3 +13,6 @@ message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
 
 [conditions]
 min_unexplained_gold = 12000
+except_items = [
+    "Divine Rapier",
+]

@@ -10,6 +10,7 @@ const EVENT_LOBBY: i32 = 12;
 const ALL_PICK_MODE: i32 = 22;
 const EVENT_MODE: i32 = 19;
 const ATTRIBUTE_BONUS: u32 = 730;
+const FIRST_DIRE_SLOT: u32 = 128;
 
 #[derive(Deserialize)]
 pub struct Response {
@@ -43,6 +44,8 @@ pub struct RawMatch {
 #[derive(Default, Deserialize)]
 #[serde(default)]
 struct RawPlayer {
+    player_slot: u32,
+    leaver_status: u32,
     hero_id: u32,
     level: u32,
     kills: u32,
@@ -73,6 +76,19 @@ struct RawAbilityUpgrade {
 
 impl From<RawMatch> for Match {
     fn from(raw: RawMatch) -> Self {
+        let radiant_leavers = count_leavers(&raw.players, true);
+        let dire_leavers = count_leavers(&raw.players, false);
+
+        let mut players = Vec::new();
+        for raw_player in raw.players {
+            let team_leavers = if raw_player.is_radiant() {
+                radiant_leavers
+            } else {
+                dire_leavers
+            };
+            players.push(raw_player.into_player(team_leavers));
+        }
+
         Self {
             info: MatchInfo {
                 id: raw.match_id,
@@ -83,44 +99,65 @@ impl From<RawMatch> for Match {
                 radiant_score: raw.radiant_score,
                 dire_score: raw.dire_score,
             },
-            players: raw.players.into_iter().map(Player::from).collect(),
+            players,
         }
     }
 }
 
-impl From<RawPlayer> for Player {
-    fn from(raw: RawPlayer) -> Self {
+impl RawPlayer {
+    fn is_radiant(&self) -> bool {
+        self.player_slot < FIRST_DIRE_SLOT
+    }
+
+    fn has_left(&self) -> bool {
+        self.leaver_status != 0
+    }
+
+    fn into_player(self, team_leavers: u32) -> Player {
         let mut items = vec![
-            raw.item_0,
-            raw.item_1,
-            raw.item_2,
-            raw.item_3,
-            raw.item_4,
-            raw.item_5,
-            raw.backpack_0,
-            raw.backpack_1,
-            raw.backpack_2,
-            raw.item_neutral,
-            raw.item_neutral2,
+            self.item_0,
+            self.item_1,
+            self.item_2,
+            self.item_3,
+            self.item_4,
+            self.item_5,
+            self.backpack_0,
+            self.backpack_1,
+            self.backpack_2,
+            self.item_neutral,
+            self.item_neutral2,
         ];
         items.retain(|id| *id != 0);
 
-        Self {
-            hero_id: raw.hero_id,
-            level: raw.level,
-            kills: raw.kills,
-            last_hits: raw.last_hits,
-            gpm: raw.gold_per_min,
-            xpm: raw.xp_per_min,
-            net_worth: raw.net_worth,
-            hero_damage: raw.hero_damage,
-            gold_spent: raw.gold_spent,
-            ability_points: raw.ability_upgrades.len() as u32,
-            same_ability_points: same_ability_points(&raw.ability_upgrades),
+        Player {
+            hero_id: self.hero_id,
+            level: self.level,
+            kills: self.kills,
+            last_hits: self.last_hits,
+            gpm: self.gold_per_min,
+            xpm: self.xp_per_min,
+            net_worth: self.net_worth,
+            hero_damage: self.hero_damage,
+            gold_spent: self.gold_spent,
+            ability_points: self.ability_upgrades.len() as u32,
+            same_ability_points: same_ability_points(&self.ability_upgrades),
             items,
-            neutral_item: raw.item_neutral,
+            neutral_item: self.item_neutral,
+            team_leavers,
         }
     }
+}
+
+fn count_leavers(players: &[RawPlayer], radiant: bool) -> u32 {
+    let mut count = 0;
+
+    for player in players {
+        if player.is_radiant() == radiant && player.has_left() {
+            count += 1;
+        }
+    }
+
+    count
 }
 
 fn same_ability_points(upgrades: &[RawAbilityUpgrade]) -> u32 {

@@ -46,4 +46,5 @@ pub struct Player {
     pub same_ability_points: u32,
     pub items: Vec<u32>,
     pub neutral_item: u32,
+    pub team_leavers: u32,
 }

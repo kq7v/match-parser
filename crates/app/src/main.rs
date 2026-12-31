@@ -8,13 +8,7 @@ use anyhow::{Context, Result};
 use collector::Collector;
 use notify::Worker;
 use storage::Storage;
-use tokio::{
-    signal::{
-        ctrl_c,
-        unix::{SignalKind, signal},
-    },
-    task::JoinSet,
-};
+use tokio::{signal::ctrl_c, task::JoinSet};
 use tokio_util::sync::CancellationToken;
 use tracing::info;
 use tracing_subscriber::EnvFilter;
@@ -78,12 +72,23 @@ fn init_logging() {
 }
 
 async fn shutdown_signal() -> Result<()> {
-    let mut terminate = signal(SignalKind::terminate())?;
-
     tokio::select! {
         result = ctrl_c() => result?,
-        _ = terminate.recv() => {}
+        result = terminate_signal() => result?,
     }
 
     Ok(())
+}
+
+#[cfg(unix)]
+async fn terminate_signal() -> Result<()> {
+    use tokio::signal::unix::{SignalKind, signal};
+
+    signal(SignalKind::terminate())?.recv().await;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+async fn terminate_signal() -> Result<()> {
+    std::future::pending().await
 }

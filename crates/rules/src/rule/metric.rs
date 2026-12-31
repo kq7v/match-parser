@@ -19,6 +19,7 @@ pub enum Metric {
     ExtraAbilities,
     SameAbilityPoints,
     SameHeroes,
+    Leavers,
 }
 
 impl Metric {
@@ -41,6 +42,7 @@ impl Metric {
             "extra_abilities" => Self::ExtraAbilities,
             "same_ability_points" => Self::SameAbilityPoints,
             "same_heroes" => Self::SameHeroes,
+            "leavers" => Self::Leavers,
             _ => return None,
         };
 
@@ -70,6 +72,7 @@ impl Metric {
             Self::ExtraAbilities => player.ability_points.saturating_sub(player.level),
             Self::SameAbilityPoints => player.same_ability_points,
             Self::SameHeroes => count_same_heroes(game, player),
+            Self::Leavers => player.team_leavers,
         }
     }
 }
