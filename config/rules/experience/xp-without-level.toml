@@ -1,7 +1,5 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/7522
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/24871
-#
-# Level 30 needs 66600 XP in patch 7.42. Check it after a new patch.
 
 title = "level doesn't match xp"
 message = "{hero}: level {level} with {total_xp} XP"

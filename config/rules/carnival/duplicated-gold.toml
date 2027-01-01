@@ -1,8 +1,7 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38228
 # Replay: https://www.dotabuff.com/matches/9183986752
 # Replay: https://www.dotabuff.com/matches/9183768729
-#
-# The whole team is worth more than it earned, so items from teammates do not explain it.
+# Replay: https://www.dotabuff.com/matches/9183997376
 
 title = "carnival duped gold"
 message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
@@ -10,5 +9,5 @@ modes = ["DarkCarnival"]
 
 [conditions]
 min_unexplained_gold = 5000
-min_match_unexplained_gold = 5000
+min_match_unexplained_gold = 3000
 min_overspent_gold = 60000

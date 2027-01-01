@@ -4,8 +4,6 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38786
 # Replay: https://www.dotabuff.com/matches/7822640679
 # Replay: https://www.dotabuff.com/matches/7822899403
-#
-# Riki has his own rules.
 
 title = "infinite xp"
 message = "{hero}: {xpm} XPM with {gpm} GPM"

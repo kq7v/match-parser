@@ -1,7 +1,5 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19671
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/26994
-#
-# Riki has his own rules.
 
 title = "infinite xp"
 message = "{hero}: level {level} in {minutes} min"

@@ -5,9 +5,6 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19669
 # Replay: https://www.dotabuff.com/matches/9163585205
 # Replay: https://www.dotabuff.com/matches/9152049480
-#
-# Rapiers are excluded: picking up an enemy rapier raises net worth legitimately.
-# Items taken from others raise net worth, but not spent gold.
 
 title = "duped gold"
 message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"

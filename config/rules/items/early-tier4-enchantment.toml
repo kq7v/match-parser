@@ -3,8 +3,6 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38558
 # Replay: https://www.dotabuff.com/matches/9158387978
 # Replay: https://www.dotabuff.com/matches/9159998700
-#
-# Items and times are from patch 7.42. Update them after a new patch.
 
 title = "neutral item too early"
 message = "{hero}: tier 4 enchantment in a {minutes} min game"

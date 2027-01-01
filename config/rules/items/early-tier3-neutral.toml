@@ -1,6 +1,4 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38119
-#
-# Items and times are from patch 7.42. Update them after a new patch.
 
 title = "neutral item too early"
 message = "{hero}: tier 3 item in a {minutes} min game"
