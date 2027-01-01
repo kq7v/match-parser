@@ -1,0 +1,13 @@
+# Cloak and Dagger gives Riki bonus experience for kills and assists.
+# Feeding him raises both XPM and kills, a bug raises only XPM.
+
+title = "infinite xp"
+message = "{hero}: {xpm} XPM with {kills} kills in {minutes} min"
+
+[conditions]
+max_leavers = 1
+min_xpm = 2700
+min_xp_per_kill = 2500
+only_heroes = [
+    "Riki",
+]

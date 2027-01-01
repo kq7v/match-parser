@@ -10,9 +10,11 @@ pub enum Metric {
     GoldSpent,
     TotalGold,
     UnexplainedGold,
+    MatchUnexplainedGold,
     OverspentGold,
     Xpm,
     TotalXp,
+    XpPerKill,
     LastHits,
     HeroDamage,
     HeroDamagePerMinute,
@@ -33,9 +35,11 @@ impl Metric {
             "gold_spent" => Self::GoldSpent,
             "total_gold" => Self::TotalGold,
             "unexplained_gold" => Self::UnexplainedGold,
+            "match_unexplained_gold" => Self::MatchUnexplainedGold,
             "overspent_gold" => Self::OverspentGold,
             "xpm" => Self::Xpm,
             "total_xp" => Self::TotalXp,
+            "xp_per_kill" => Self::XpPerKill,
             "last_hits" => Self::LastHits,
             "hero_damage" => Self::HeroDamage,
             "hero_damage_per_minute" => Self::HeroDamagePerMinute,
@@ -61,11 +65,13 @@ impl Metric {
             Self::GoldSpent => player.gold_spent,
             Self::TotalGold => total(player.gpm, duration),
             Self::UnexplainedGold => player.net_worth.saturating_sub(total(player.gpm, duration)),
+            Self::MatchUnexplainedGold => match_unexplained_gold(game),
             Self::OverspentGold => player
                 .gold_spent
                 .saturating_sub(total(player.gpm, duration)),
             Self::Xpm => player.xpm,
             Self::TotalXp => total(player.xpm, duration),
+            Self::XpPerKill => total(player.xpm, duration) / player.kills.max(1),
             Self::LastHits => player.last_hits,
             Self::HeroDamage => player.hero_damage,
             Self::HeroDamagePerMinute => per_minute(player.hero_damage, duration),
@@ -85,6 +91,18 @@ fn total(per_minute: u32, duration: u32) -> u32 {
 fn per_minute(total: u32, duration: u32) -> u32 {
     let per_minute = u64::from(total) * 60 / u64::from(duration.max(1));
     u32::try_from(per_minute).unwrap_or(u32::MAX)
+}
+
+fn match_unexplained_gold(game: &Match) -> u32 {
+    let mut net_worth: u32 = 0;
+    let mut earned: u32 = 0;
+
+    for player in &game.players {
+        net_worth = net_worth.saturating_add(player.net_worth);
+        earned = earned.saturating_add(total(player.gpm, game.info.duration));
+    }
+
+    net_worth.saturating_sub(earned)
 }
 
 fn count_same_heroes(game: &Match, player: &Player) -> u32 {

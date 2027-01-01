@@ -7,6 +7,7 @@
 # Replay: https://www.dotabuff.com/matches/9152662668
 #
 # Rapiers are excluded: picking up an enemy rapier raises net worth legitimately.
+# Items taken from others raise net worth, but not spent gold.
 
 title = "duped gold"
 message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
@@ -15,6 +16,7 @@ message = "{hero}: {net_worth} net worth, earned {total_gold} in {minutes} min"
 max_minutes = 24
 min_unexplained_gold = 5000
 max_unexplained_gold = 11999
+min_overspent_gold = 3000
 except_items = [
     "Divine Rapier",
 ]

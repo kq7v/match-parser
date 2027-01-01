@@ -1,0 +1,16 @@
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38525
+# Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/38228
+# Replay: https://www.dotabuff.com/matches/9183641511
+# Replay: https://www.dotabuff.com/matches/9183554721
+#
+# Buying and selling in a loop rerolls the shop for free. It does not prove duplicated gold.
+# Matches with duplicated gold are reported by duplicated-gold.toml.
+
+title = "carnival shop abuse"
+message = "{hero}: spent {gold_spent}, earned {total_gold} in {minutes} min"
+modes = ["DarkCarnival"]
+
+[conditions]
+min_unexplained_gold = 5000
+max_match_unexplained_gold = 4999
+min_overspent_gold = 150000

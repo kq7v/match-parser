@@ -17,6 +17,8 @@ pub struct ConditionsConfig {
     #[serde(default)]
     neutral_slot: Vec<String>,
     #[serde(default)]
+    only_heroes: Vec<String>,
+    #[serde(default)]
     except_heroes: Vec<String>,
     #[serde(flatten)]
     limits: BTreeMap<String, u32>,
@@ -40,6 +42,7 @@ pub struct Conditions {
     copies: usize,
     except_items: HashSet<u32>,
     neutral_slot: HashSet<u32>,
+    only_heroes: HashSet<u32>,
     except_heroes: HashSet<u32>,
 }
 
@@ -54,23 +57,22 @@ impl Conditions {
             limits.push(Limit::new(name, *value)?);
         }
 
-        let mut except_heroes = HashSet::new();
-        for name in &config.except_heroes {
-            let id = domain::hero_id(name).with_context(|| format!("unknown hero `{name}`"))?;
-            except_heroes.insert(id);
-        }
-
         Ok(Self {
             limits,
             any_item: find_items(&config.any_item)?,
             copies: config.copies,
             except_items: find_items(&config.except_items)?,
             neutral_slot: find_items(&config.neutral_slot)?,
-            except_heroes,
+            only_heroes: find_heroes(&config.only_heroes)?,
+            except_heroes: find_heroes(&config.except_heroes)?,
         })
     }
 
     pub fn matches(&self, game: &Match, player: &Player) -> bool {
+        if !self.only_heroes.is_empty() && !self.only_heroes.contains(&player.hero_id) {
+            return false;
+        }
+
         if self.except_heroes.contains(&player.hero_id) {
             return false;
         }
@@ -111,6 +113,17 @@ fn one_copy() -> usize {
 
 fn count_copies(player: &Player, wanted: u32) -> usize {
     player.items.iter().filter(|id| **id == wanted).count()
+}
+
+fn find_heroes(names: &[String]) -> Result<HashSet<u32>> {
+    let mut heroes = HashSet::new();
+
+    for name in names {
+        let id = domain::hero_id(name).with_context(|| format!("unknown hero `{name}`"))?;
+        heroes.insert(id);
+    }
+
+    Ok(heroes)
 }
 
 fn find_items(names: &[String]) -> Result<HashSet<u32>> {

@@ -1,6 +1,8 @@
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/19676
 # Issue: https://github.com/ValveSoftware/Dota2-Gameplay/issues/25437
 # Replay: https://www.dotabuff.com/matches/7822899403
+#
+# Riki has his own rules.
 
 title = "infinite xp"
 message = "{hero}: {xpm} XPM, level {level} in {minutes} min"
@@ -8,3 +10,6 @@ message = "{hero}: {xpm} XPM, level {level} in {minutes} min"
 [conditions]
 max_leavers = 1
 min_xpm = 2700
+except_heroes = [
+    "Riki",
+]
